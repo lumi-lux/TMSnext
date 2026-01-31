@@ -7,7 +7,9 @@ android {
     compileSdk {
         version = release(36)
     }
-
+    buildFeatures {
+        viewBinding = true
+    }
     defaultConfig {
         applicationId = "com.example.tmsnext"
         minSdk = 24
@@ -42,4 +44,4 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-}
+   }
