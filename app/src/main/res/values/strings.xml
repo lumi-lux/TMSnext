@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">TMSnext</string>
+    <string name="item_icon">Иконка элемента</string>
+    <string name="add_button">Добавить элемент</string>
 </resources>
