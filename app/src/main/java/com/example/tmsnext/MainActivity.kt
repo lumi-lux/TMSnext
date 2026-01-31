@@ -1,20 +1,40 @@
 package com.example.tmsnext
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.view.View
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.tmsnext.databinding.ActivityMainBinding
+import com.example.tmsnext.domain.model.LoadState
+import com.example.tmsnext.presentation.LoadViewModel
+import com.example.tmsnext.presentation.adapter.LoadAdapter
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private val viewModel: LoadViewModel by viewModels()
+    private val adapter = LoadAdapter()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.recyclerView.layoutManager = LinearLayoutManager(this)
+        binding.recyclerView.adapter = adapter
+
+        binding.btnLoad.setOnClickListener {
+            viewModel.startLoad()
+        }
+
+        viewModel.items.observe(this) { list ->
+            adapter.submitList(list)
+
+            val isLoading = list.any { it.state is LoadState.Loading }
+            binding.progressBar.visibility =
+                if (isLoading) View.VISIBLE else View.GONE
         }
     }
 }
