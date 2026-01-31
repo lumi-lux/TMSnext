@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base text style -->
+    <style name="DsText">
+        <item name="android:textColor">@color/ds_black</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Title text -->
+    <style name="DsText.Title" parent="DsText">
+        <item name="android:textSize">@dimen/ds_text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Body text -->
+    <style name="DsText.Body" parent="DsText">
+        <item name="android:textSize">@dimen/ds_text_body</item>
+    </style>
+
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Text -->
+    <dimen name="ds_text_title">20sp</dimen>
+    <dimen name="ds_text_body">16sp</dimen>
+
+    <!-- Spacing -->
+    <dimen name="ds_padding_small">8dp</dimen>
+    <dimen name="ds_padding_medium">12dp</dimen>
+    <dimen name="ds_padding_large">24dp</dimen>
+
+    <!-- Progress -->
+    <dimen name="ds_progress_stroke">24dp</dimen>
+
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="DsButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ds_white</item>
+        <item name="android:padding">@dimen/ds_padding_medium</item>
+        <item name="android:background">@drawable/ds_button_background</item>
+    </style>
+
+</resources>
